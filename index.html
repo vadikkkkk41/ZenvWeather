@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ZenvWeather | ZENVORT Technologies</title>
+  <meta name="description" content="ZenvWeather — сучасний сервіс прогнозу погоди від ZENVORT Technologies.">
+
+  <!-- Іконка ZenvWeather -->
+  <link rel="icon" type="image/jpeg" href="zenvweather.jpg">
+
+  <!-- MapLibre -->
+  <link href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css" rel="stylesheet">
+
+  <!-- Стилі -->
+  <link rel="stylesheet" href="style.css">
+</head>
+    rel="stylesheet"
+  >
+</head>
+
+<body>
+
+  <header class="header">
+    <a href="#" class="logo">ZENV<span>WEATHER</span></a>
+    <div class="brand-label">BY ZENVORT TECHNOLOGIES</div>
+  </header>
+
+  <main class="container">
+
+    <!-- ГОЛОВНИЙ ЕКРАН -->
+    <section class="hero">
+      <p class="eyebrow">ZENVORT TECHNOLOGIES PRESENTS</p>
+
+      <h1>
+        Погода всієї
+        <span>України.</span>
+      </h1>
+
+      <p class="subtitle">
+        Дізнавайся прогноз погоди у будь-якому куточку України.
+        Обирай населений пункт або досліджуй карту.
+      </p>
+    </section>
+
+    <!-- ВИБІР РОЗДІЛУ -->
+    <section class="navigation-section">
+
+      <div class="navigation-heading">
+        <p class="eyebrow">EXPLORE ZENVWEATHER</p>
+        <h2>Як ти хочеш знайти погоду?</h2>
+        <p>Обери зручний спосіб перегляду прогнозу.</p>
+      </div>
+
+      <div class="navigation-cards">
+
+        <button
+          id="searchTabButton"
+          class="navigation-card search-navigation active"
+          type="button"
+        >
+          <div class="navigation-icon">⌕</div>
+
+          <div class="navigation-card-content">
+            <span class="navigation-label">01 / SEARCH</span>
+            <h3>Пошук населених пунктів</h3>
+
+            <p>
+              Знаходь міста, селища та села України
+              за назвою та переглядай їхню погоду.
+            </p>
+
+            <span class="navigation-action">
+              Перейти до пошуку →
+            </span>
+          </div>
+        </button>
+
+        <button
+          id="mapTabButton"
+          class="navigation-card map-navigation"
+          type="button"
+        >
+          <div class="navigation-icon">🇺🇦</div>
+
+          <div class="navigation-card-content">
+            <span class="navigation-label">02 / MAP</span>
+            <h3>Інтерактивна карта України</h3>
+
+            <p>
+              Наближай карту, обирай населений пункт
+              і дізнавайся погоду прямо на карті.
+            </p>
+
+            <span class="navigation-action">
+              Відкрити карту →
+            </span>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ПОШУК -->
+    <div id="searchPanel">
+
+      <section class="search-content">
+
+        <div class="section-heading">
+          <p class="eyebrow">SEARCH YOUR LOCATION</p>
+          <h2>Знайди свій населений пункт</h2>
+          <p>Введи назву міста, села або селища.</p>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="citySearch"
+            placeholder="Наприклад, Полтава..."
+            autocomplete="off"
+          >
+
+          <button id="searchButton" type="button">
+            Знайти
+          </button>
+        </div>
+
+        <div id="searchStatus" class="search-status">
+          Наприклад: Київ, Львів, Полтава
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+      </section>
+
+      <!-- УЛЮБЛЕНІ -->
+      <section class="favorites-section">
+        <h2>⭐ Улюблені міста</h2>
+
+        <p class="favorites-description">
+          Твої збережені населені пункти
+        </p>
+
+        <div id="favoritesList" class="favorites-list"></div>
+      </section>
+
+      <!-- ПОГОДА -->
+      <section id="weatherSection" class="weather-section hidden">
+
+        <div class="weather-card">
+
+          <p class="eyebrow">CURRENT WEATHER</p>
+
+          <h2 id="locationName">Населений пункт</h2>
+
+          <p id="weatherDescription">Поточна погода</p>
+
+          <div id="temperature" class="temperature">--°</div>
+
+          <button
+            id="favoriteButton"
+            class="favorite-button"
+            type="button"
+          >
+            ⭐ Додати в улюблені
+          </button>
+
+          <div class="weather-details">
+
+            <div>
+              <span>Відчувається як</span>
+              <strong id="feelsLike">--°</strong>
+            </div>
+
+            <div>
+              <span>Вітер</span>
+              <strong id="windSpeed">-- км/год</strong>
+            </div>
+
+            <div>
+              <span>Вологість</span>
+              <strong id="humidity">--%</strong>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="forecast-card">
+          <h2>Прогноз на 7 днів</h2>
+          <div id="forecastList"></div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- КАРТА -->
+    <section id="mapPanel" class="map-panel hidden">
+
+      <div class="section-heading map-heading">
+        <p class="eyebrow">INTERACTIVE WEATHER MAP</p>
+
+        <h2>Досліджуй <span>Україну</span></h2>
+
+        <p>
+          Збільшуй карту та натискай на населений пункт,
+          щоб переглянути прогноз погоди.
+        </p>
+      </div>
+
+      <div id="mapStatus" class="map-status">
+        Завантажуємо карту України...
+      </div>
+
+      <div id="ukraineMap"></div>
+
+      <div class="map-hint">
+        <span>💡</span>
+        <p>
+          Обирай населений пункт на карті,
+          щоб дізнатися погоду.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ПІДВАЛ -->
+    <footer class="footer">
+
+      <div class="footer-logo">
+        ZENV<span>WEATHER</span>
+      </div>
+
+      <p>BY ZENVORT TECHNOLOGIES</p>
+
+      <p>© 2026 ZENVORT Technologies. All rights reserved.</p>
+
+      <p>Weather for everyone.</p>
+
+    </footer>
+
+  </main>
+
+  <!-- MAPLIBRE GL JS -->
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+
+  <!-- MAIN APP -->
+  <script src="app.js"></script>
+
+</body>
+</html>
